@@ -1,0 +1,7 @@
+applicant_id,applicant_name,age,annual_income,employment_status,employment_duration,loan_amount,loan_purpose,existing_debt,credit_history_length,previous_defaults,existing_loans_count,debt_to_income_ratio,credit_score,region,application_status,predicted_default_probability,risk_category,anomaly_score,anomaly_review_status,created_at
+APP-UNSCORED-01,Unscored Applicant,32,55000.0,Contract,3.0,45000.0,Business,9000.0,6.0,0,1,0.3,665,North,Pending Review,0.2732,Low,,,2026-12-07T12:44:00.928148
+APP-ANOM-999,Rohan Deshmukh,29,320000.0,Unemployed,18.0,1450000.0,Business,750000.0,4.0,3,7,1.65,450,East,Pending Review,0.89584,High,0.8778,Under Review,2026-12-07T12:44:04.112047
+APP-PARITY-01,Parity Applicant,42,1500000.0,Employed,12.0,220000.0,Auto,90000.0,16.0,0,1,0.0621,780,South,Pending Review,0.00946,Low,,,2026-12-07T12:44:04.993128
+APP-RESCORE-100,Kavita Krishnan,38,1500000.0,Employed,9.0,600000.0,Home Improvement,200000.0,11.0,0,2,0.16,745,South,Pending Review,0.0296,Low,,,2026-12-07T12:44:06.017982
+APP-REV-500,Neha Kulkarni,34,1200000.0,Employed,6.0,500000.0,Business,150000.0,8.0,0,1,0.16,730,West,Pending Review,0.0364,Low,,,2026-12-07T12:44:59.909103
+APP-AUD-900,Vikram Audit,31,310000.0,Unemployed,9.0,1300000.0,Business,700000.0,3.0,3,6,2.01,460,West,Under Review,0.89579,High,0.8632,Under Review,2026-12-07T12:45:00.918492

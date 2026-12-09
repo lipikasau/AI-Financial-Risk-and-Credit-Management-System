@@ -1,0 +1,82 @@
+name: creditguard-ai
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: creditguard-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-creditguard_ai}
+      POSTGRES_USER: ${POSTGRES_USER:-creditguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-creditguard_pass}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-creditguard} -d ${POSTGRES_DB:-creditguard_ai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - creditguard_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: creditguard-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Must use service name `postgres` on the compose network (not localhost from .env)
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-creditguard}:${POSTGRES_PASSWORD:-creditguard_pass}@postgres:5432/${POSTGRES_DB:-creditguard_ai}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-docker-secret-change-in-production}
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      MODEL_ARTIFACTS_DIR: /app/model_artifacts
+      DATASETS_DIR: /app/datasets
+      REPORTS_DIR: /app/reports
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./model_artifacts:/app/model_artifacts
+      - ./datasets:/app/datasets
+      - ./reports:/app/reports
+    command: >
+      sh -c "
+      until python -c \"import socket; socket.getaddrinfo('postgres', 5432, type=socket.SOCK_STREAM)\" 2>/dev/null; do
+        echo 'Waiting for postgres DNS...'; sleep 2;
+      done &&
+      until python -c \"import os; from sqlalchemy import create_engine; create_engine(os.environ['DATABASE_URL']).connect()\" 2>/dev/null; do
+        echo 'Waiting for postgres...'; sleep 2;
+      done &&
+      alembic upgrade head &&
+      uvicorn main:app --host 0.0.0.0 --port 8000
+      "
+    networks:
+      - creditguard_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: creditguard-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api
+    networks:
+      - creditguard_net
+
+networks:
+  creditguard_net:
+    driver: bridge
+
+volumes:
+  postgres_data:

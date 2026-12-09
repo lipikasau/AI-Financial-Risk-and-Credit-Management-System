@@ -1,0 +1,2 @@
+applicant_id,applicant_name,age,annual_income,employment_status,employment_duration,loan_amount,loan_purpose,existing_debt,credit_history_length,previous_defaults,existing_loans_count,debt_to_income_ratio,credit_score,region,application_status,predicted_default_probability,risk_category,anomaly_score,anomaly_review_status,created_at
+APP-UNSCORED-01,Unscored Applicant,32,55000.0,Contract,3.0,45000.0,Business,9000.0,6.0,0,1,0.3,665,North,Pending Review,,,,,2026-12-07T09:38:01.299785
