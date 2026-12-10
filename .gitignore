@@ -1,0 +1,54 @@
+# Environment & secrets (see README: cp .env.example .env)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Runtime-generated executive exports (PDF/CSV from the app)
+reports/*.pdf
+reports/*.csv
+reports/*.xlsx
+
+# Local Docker overrides
+docker-compose.override.yml
+
+# Python artifacts that may appear outside backend/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+
+# Virtual environments (repo root or ad-hoc)
+.venv/
+venv/
+env/
+ENV/
+
+# Test / coverage (monorepo runs)
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
