@@ -1,0 +1,33 @@
+# Path 2: Vercel (frontend) + Render (API + Postgres)
+# Dashboard: New → Blueprint → connect this repo → Apply
+databases:
+  - name: creditguard-db
+    databaseName: creditguard_ai
+    user: creditguard
+    plan: free
+
+services:
+  - type: web
+    name: creditguard-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: creditguard-db
+          property: connectionString
+      # Set after Vercel deploy (comma-separated origins, no trailing slash on origin)
+      - key: CORS_ORIGINS
+        sync: false
